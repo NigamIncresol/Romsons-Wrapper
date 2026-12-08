@@ -21,6 +21,8 @@ exports.getOperationList = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -59,6 +61,8 @@ exports.getOperatorList = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -97,6 +101,8 @@ exports.getShiftList = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -136,6 +142,8 @@ exports.getOperatorAssignmentList = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -301,3 +309,45 @@ exports.assignOperator = async (req, res) => {
 
 
 
+
+
+
+exports.deleteJobCard = async (req, res) => {
+  const { employeeId, plant, sessionId, order, shiftId, shiftDt } = req.params;
+  const sapUrl = `${process.env.SAP_BASE_URL}/sap/opu/odata/sap/ZRAKSHITH20_SRV/JobCardListSet(order='${order}',shiftId='${shiftId}',shiftDt=datetime'${shiftDt}')?sap-client=${process.env.SAP_CLIENT}`;
+  console.log("🔵 SAP DELETE URL:", sapUrl);
+
+  try {
+    const response = await axios.delete(
+      sapUrl,
+      {
+        httpsAgent: new https.Agent({ rejectUnauthorized: false }),
+        headers: {
+          Accept: "application/json",
+          "X-Requested-With": "X",
+          "sap-language": "EN",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
+        },
+        auth: {
+          username: process.env.SAP_USER,
+          password: process.env.SAP_PASS,
+        },
+      },
+    );
+
+    res.json({
+      response: response.data?.d || response.data,
+      message: response.headers["sap-message"],
+    });
+  } catch (error) {
+    console.error("Error:", error.response?.data || error.message);
+    const sapMessage = error?.response?.data?.error?.message?.value
+      ?? error?.response?.data ?? error?.message;
+    res.status(error?.response?.status || 500).json({
+      success: false,
+      error: error?.response?.data ?? error?.message,
+      message: sapMessage,
+    });
+  }
+};

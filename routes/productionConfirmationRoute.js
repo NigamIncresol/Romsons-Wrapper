@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const productionConfirmationController = require("../controllers/productionConfirmationController");
 
+
 router.post("/bulkoperatorassign", async (req, res) => {
   console.log("🟢 Bulk Operator Assign request received", "/productionconfirmation/bulkoperatorassign");
   await productionConfirmationController.bulkOperatorAssign(req, res);
@@ -88,5 +89,25 @@ router.get(
     await productionConfirmationController.getOrderDetails(req, res);
   },
 );
+
+router.get("/savedrework/:employeeId/:plant/:sessionId/:order/:operation/:shiftId/:shiftDate", async (req, res) => {
+  console.log("🟢 Get Saved Rework request received", "/productionconfirmation/savedrework");
+  await productionConfirmationController.getSavedRework(req, res);
+});
+
+router.post("/saverework", async (req, res) => {
+  console.log("🟢 Save Rework request received", "/productionconfirmation/saverework");
+  await productionConfirmationController.saveRework(req, res);
+});
+
+router.get("/reworkpool/:employeeId/:plant/:sessionId/:order/:operation/:shiftId/:shiftDate", async (req, res) => {
+  console.log("🟢 Get Rework Pool request received", "/productionconfirmation/reworkpool");
+  await productionConfirmationController.getReworkPool(req, res);
+});
+
+router.delete("/deleterework/:rwkId", async (req, res) => {
+  console.log("🟢 Delete Rework request received", "/productionconfirmation/deleterework");
+  await productionConfirmationController.deleteRework(req, res);
+});
 
 module.exports = router;

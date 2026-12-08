@@ -357,6 +357,20 @@
   },
   {
     "app": "Production Orders",
+    "name": "Get Job Card Versions",
+    "method": "GET",
+    "implemented": true,
+    "endpoint": "/api/productionOrder/getJobCardVersions/:employeeId/:plant/:sessionId",
+    "odataV2Endpoint": "https://ROMSONS-DEV.romsons.com:8443/sap/opu/odata/sap/ZRAKSHITH20_SRV/JobCardVersionSet?sap-client=690&$filter=Empid eq '{employeeId}' and Werks eq '{plant}' and Sesid eq '{sessionId}'&$format=json",
+    "requestParams": {
+      "employeeId": "string",
+      "plant": "string",
+      "sessionId": "string"
+    },
+    "response": {}
+  },
+  {
+    "app": "Production Orders",
     "name": "Get Job Card List",
     "method": "GET",
     "implemented": true,
@@ -380,6 +394,11 @@
       "order": "string",
       "shiftId": "string",
       "shiftDate": "string (ISO format: 2026-07-02T00:00:00)"
+    },
+    "requestQuery": {
+      "employeeId": "string (passed as x-rk-empid header to SAP)",
+      "sessionId": "string (passed as x-rk-sesid header to SAP)",
+      "plant": "string (passed as x-rk-plant header to SAP)"
     },
     "response": {}
   },
@@ -852,6 +871,108 @@
       "employeeId": "string"
     },
     "response": {}
+  },
+  {
+    "app": "Operator Assignment",
+    "name": "Delete Job Card",
+    "method": "DELETE",
+    "implemented": true,
+    "endpoint": "/api/operatorAssignment/deletejobcard/:employeeId/:plant/:sessionId/:order/:shiftId/:shiftDt",
+    "odataV2Endpoint": "https://ROMSONS-DEV.romsons.com:8443/sap/opu/odata/sap/ZRAKSHITH20_SRV/JobCardListSet(order='{order}',shiftId='{shiftId}',shiftDt=datetime'{shiftDt}')?sap-client=690",
+    "requestParams": {
+      "employeeId": "string",
+      "plant": "string",
+      "sessionId": "string",
+      "order": "string (e.g. 70000361)",
+      "shiftId": "string (e.g. A)",
+      "shiftDt": "string (ISO format: 2026-11-30T00:00:00)"
+    },
+    "response": {
+      "response": "SAP response data",
+      "message": "sap-message header"
+    }
+  },
+  {
+    "app": "Production Confirmation",
+    "name": "Get Saved Rework",
+    "method": "GET",
+    "implemented": true,
+    "endpoint": "/api/productionconfirmation/savedrework/:employeeId/:plant/:sessionId/:order/:operation/:shiftId/:shiftDate",
+    "odataV2Endpoint": "https://ROMSONS-DEV.romsons.com:8443/sap/opu/odata/sap/ZRAKSHITH20_SRV/ReworkEntrySet?sap-client=690&$filter=Aufnr eq '{order}' and Vornr eq '{operation}' and Shfid eq '{shiftId}' and Shtdt eq datetime'{shiftDate}' and Empid eq '{employeeId}' and Sesid eq '{sessionId}'&$format=json",
+    "requestParams": {
+      "employeeId": "string",
+      "plant": "string",
+      "sessionId": "string",
+      "order": "string (e.g. 70000373)",
+      "operation": "string (e.g. 0010)",
+      "shiftId": "string (e.g. A)",
+      "shiftDate": "string (ISO format: 2026-12-01T00:00:00)"
+    },
+    "response": {}
+  },
+  {
+    "app": "Production Confirmation",
+    "name": "Save Rework",
+    "method": "POST",
+    "implemented": true,
+    "endpoint": "/api/productionconfirmation/saverework",
+    "odataV2Endpoint": "https://ROMSONS-DEV.romsons.com:8443/sap/opu/odata/sap/ZRAKSHITH20_SRV/ReworkEntrySet?sap-client=690",
+    "requestBody": "full payload passed as-is from frontend",
+    "requestPayload": {
+      "Aufnr": "string",
+      "Vornr": "string",
+      "Shfid": "string",
+      "Shtdt": "string (e.g. /Date(1796083200000)/)",
+      "OperEmpid": "string",
+      "RwkQty": "string",
+      "StartDate": "string (e.g. /Date(1796083200000)/)",
+      "StartTime": "string (e.g. PT09H00M00S)",
+      "EndDate": "string (e.g. /Date(1796083200000)/)",
+      "EndTime": "string (e.g. PT11H30M00S)",
+      "Empid": "string",
+      "Sesid": "string"
+    },
+    "response": {
+      "response": "SAP response data",
+      "message": "sap-message header"
+    }
+  },
+  {
+    "app": "Production Confirmation",
+    "name": "Get Rework Pool",
+    "method": "GET",
+    "implemented": true,
+    "endpoint": "/api/productionconfirmation/reworkpool/:employeeId/:plant/:sessionId/:order/:operation/:shiftId/:shiftDate",
+    "odataV2Endpoint": "https://ROMSONS-DEV.romsons.com:8443/sap/opu/odata/sap/ZRAKSHITH20_SRV/ReworkPoolSet?sap-client=690&$filter=Aufnr eq '{order}' and Vornr eq '{operation}' and Shfid eq '{shiftId}' and Shtdt eq datetime'{shiftDate}' and Empid eq '{employeeId}' and Sesid eq '{sessionId}'&$format=json",
+    "requestParams": {
+      "employeeId": "string",
+      "plant": "string",
+      "sessionId": "string",
+      "order": "string (e.g. 70000373)",
+      "operation": "string (e.g. 0010)",
+      "shiftId": "string (e.g. A)",
+      "shiftDate": "string (ISO format: 2026-12-01T00:00:00)"
+    },
+    "response": {}
+  },
+  {
+    "app": "Production Confirmation",
+    "name": "Delete Rework",
+    "method": "DELETE",
+    "implemented": true,
+    "endpoint": "/api/productionconfirmation/deleterework/:rwkId",
+    "odataV2Endpoint": "https://ROMSONS-DEV.romsons.com:8443/sap/opu/odata/sap/ZRAKSHITH20_SRV/ReworkEntrySet('{rwkId}')?sap-client=690",
+    "requestParams": {
+      "rwkId": "string"
+    },
+    "requestQuery": {
+      "employeeId": "string",
+      "sessionId": "string"
+    },
+    "response": {
+      "success": true,
+      "message": "Rework entry deleted successfully"
+    }
   },
   {
     "app": "Production Confirmation",

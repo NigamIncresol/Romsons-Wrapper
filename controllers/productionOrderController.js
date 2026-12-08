@@ -21,6 +21,8 @@ exports.getProductionOrders = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -59,6 +61,8 @@ exports.getProductionOrder = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -98,6 +102,8 @@ exports.getProductionOrderFilterValues = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -142,6 +148,8 @@ exports.releaseProdOrder = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -179,6 +187,8 @@ exports.getJobCardList = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -202,6 +212,7 @@ exports.getJobCardList = async (req, res) => {
 
 exports.printJobCard = async (req, res) => {
   const { order, shiftId, shiftDate } = req.params;
+  const { employeeId, sessionId, plant } = req.query;
 
   try {
     const response = await axios.get(
@@ -215,6 +226,9 @@ exports.printJobCard = async (req, res) => {
           Accept: "application/pdf",
           "X-Requested-With": "X",
           "sap-language": "EN",
+          "x-rk-empid": employeeId || "",
+          "x-rk-sesid": sessionId || "",
+          "x-rk-plant": plant || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -255,6 +269,8 @@ exports.getProductionOrderSummary = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -279,3 +295,45 @@ exports.getProductionOrderSummary = async (req, res) => {
 
 
 
+
+
+
+exports.getJobCardVersions = async (req, res) => {
+  const { employeeId, plant, sessionId } = req.params;
+
+  try {
+    const response = await axios.get(
+      `${process.env.SAP_BASE_URL}/sap/opu/odata/sap/ZRAKSHITH20_SRV/JobCardVersionSet?sap-client=${process.env.SAP_CLIENT}`,
+      {
+        params: {
+          $filter: `Empid eq '${employeeId}' and Werks eq '${plant}' and Sesid eq '${sessionId}'`,
+          $expand: "npToItems",
+          $format: "json",
+        },
+        httpsAgent: new https.Agent({ rejectUnauthorized: false }),
+        headers: {
+          Accept: "application/json",
+          "X-Requested-With": "X",
+          "sap-language": "EN",
+          "x-rk-empid": employeeId || "",
+          "x-rk-sesid": sessionId || "",
+        },
+        auth: {
+          username: process.env.SAP_USER,
+          password: process.env.SAP_PASS,
+        },
+      },
+    );
+
+    res.json(response.data.d);
+  } catch (error) {
+    console.error("Error:", error.response?.data || error.message);
+    const sapMessage = error?.response?.data?.error?.message?.value
+      ?? error?.response?.data ?? error?.message;
+    res.status(error?.response?.status || 500).json({
+      success: false,
+      error: error?.response?.data ?? error?.message,
+      message: sapMessage,
+    });
+  }
+};

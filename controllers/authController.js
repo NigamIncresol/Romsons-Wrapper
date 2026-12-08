@@ -22,6 +22,8 @@ exports.loginUser = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -34,8 +36,10 @@ exports.loginUser = async (req, res) => {
     res.json(response.data.d);
   } catch (error) {
     console.error("Error:", error.response?.data || error.message);
-    const sapMessage = error?.response?.data?.error?.message?.value
-      ?? error?.response?.data ?? error?.message;
+    const sapMessage =
+      error?.response?.data?.error?.message?.value ??
+      error?.response?.data ??
+      error?.message;
     res.status(error?.response?.status || 500).json({
       success: false,
       error: error?.response?.data ?? error?.message,
@@ -48,6 +52,9 @@ exports.logoutUser = async (req, res) => {
   const { employeeId, sessionId, plant } = req.body;
 
   try {
+    console.log("userid", process.env.SAP_USER);
+    console.log("password", process.env.SAP_PASS);
+
     const response = await axios.put(
       `${process.env.SAP_BASE_URL}/sap/opu/odata/sap/ZRAKSHITH20_SRV/AuthSet(employeeId='` +
         employeeId +
@@ -69,6 +76,8 @@ exports.logoutUser = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
         },
 
         auth: {
@@ -83,8 +92,10 @@ exports.logoutUser = async (req, res) => {
   } catch (error) {
     console.error("Logout Error:", error.response?.data || error.message);
 
-    const sapMessage = error?.response?.data?.error?.message?.value
-      ?? error?.response?.data ?? error?.message;
+    const sapMessage =
+      error?.response?.data?.error?.message?.value ??
+      error?.response?.data ??
+      error?.message;
     res.status(error?.response?.status || 500).json({
       success: false,
       error: error?.response?.data ?? error?.message,
@@ -117,6 +128,8 @@ exports.changePassword = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
         },
 
         auth: {
@@ -133,8 +146,10 @@ exports.changePassword = async (req, res) => {
       error.response?.data || error.message,
     );
 
-    const sapMessage = error?.response?.data?.error?.message?.value
-      ?? error?.response?.data ?? error?.message;
+    const sapMessage =
+      error?.response?.data?.error?.message?.value ??
+      error?.response?.data ??
+      error?.message;
     res.status(error?.response?.status || 500).json({
       success: false,
       error: error?.response?.data ?? error?.message,
@@ -164,6 +179,8 @@ exports.forgotPasswordOTP = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
         },
 
         auth: {
@@ -180,8 +197,10 @@ exports.forgotPasswordOTP = async (req, res) => {
       error.response?.data || error.message,
     );
 
-    const sapMessage = error?.response?.data?.error?.message?.value
-      ?? error?.response?.data ?? error?.message;
+    const sapMessage =
+      error?.response?.data?.error?.message?.value ??
+      error?.response?.data ??
+      error?.message;
     res.status(error?.response?.status || 500).json({
       success: false,
       error: error?.response?.data ?? error?.message,
@@ -212,6 +231,8 @@ exports.resetPasswordWithOTP = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
         },
 
         auth: {
@@ -228,8 +249,10 @@ exports.resetPasswordWithOTP = async (req, res) => {
       error.response?.data || error.message,
     );
 
-    const sapMessage = error?.response?.data?.error?.message?.value
-      ?? error?.response?.data ?? error?.message;
+    const sapMessage =
+      error?.response?.data?.error?.message?.value ??
+      error?.response?.data ??
+      error?.message;
     res.status(error?.response?.status || 500).json({
       success: false,
       error: error?.response?.data ?? error?.message,
@@ -237,7 +260,5 @@ exports.resetPasswordWithOTP = async (req, res) => {
     });
   }
 };
-
-
 
 

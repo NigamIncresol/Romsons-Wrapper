@@ -41,8 +41,11 @@ const sapConfig = (req) => ({
 exports.getBundle = async (req, res) => {
   const { appId } = req.params;
   try {
+    const params = buildParams(req.query);
+    const sapUrl = `${F4_BASE}/${appId}?${new URLSearchParams(params).toString()}`;
+    console.log("🔵 SAP F4 Bundle URL:", sapUrl);
     const response = await axios.get(`${F4_BASE}/${appId}`, {
-      params: buildParams(req.query),
+      params,
       ...sapConfig(req),
     });
     res.json(response.data);
@@ -59,8 +62,11 @@ exports.getBundle = async (req, res) => {
 exports.getValueHelp = async (req, res) => {
   const { appId, helpId } = req.params;
   try {
+    const params = buildParams(req.query);
+    const sapUrl = `${F4_BASE}/${appId}/${helpId}?${new URLSearchParams(params).toString()}`;
+    console.log("🔵 SAP F4 Value Help URL:", sapUrl);
     const response = await axios.get(`${F4_BASE}/${appId}/${helpId}`, {
-      params: buildParams(req.query),
+      params,
       ...sapConfig(req),
     });
     res.json(response.data);

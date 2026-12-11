@@ -69,6 +69,11 @@ router.get("/getJobCardVersions/:employeeId/:plant/:sessionId", async (req, res)
   await productionOrderController.getJobCardVersions(req, res);
 });
 
+router.get("/getOrderReleaseLog/:employeeId/:sessionId", async (req, res) => {
+  console.log("🟢 Get Order Release Log request received", "/productionOrder/getOrderReleaseLog");
+  await productionOrderController.getOrderReleaseLog(req, res);
+});
+
 router.post("/releaseProdOrder", async (req, res) => {
   console.log(
     "🟢 Release Production Order request received",

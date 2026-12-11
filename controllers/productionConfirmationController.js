@@ -86,6 +86,85 @@ exports.submitOrderForGRN = async (req, res) => {
   }
 };
 
+exports.getProdOrderConfirmListAll = async (req, res) => {
+  const { plant, sessionId, employeeId } = req.params;
+
+  try {
+    const response = await axios.get(
+      `${process.env.SAP_BASE_URL}/sap/opu/odata/sap/ZRAKSHITH20_SRV/JobCardListSet?sap-client=${process.env.SAP_CLIENT}`,
+      {
+        params: {
+          $filter: `plant eq '${plant}' and sessionId eq '${sessionId}' and employeeId eq '${employeeId}'`,
+          $expand: "npToConfirmation/npToItem",
+          $format: "json",
+        },
+        httpsAgent: new https.Agent({ rejectUnauthorized: false }),
+        headers: {
+          Accept: "application/json",
+          "X-Requested-With": "X",
+          "sap-language": "EN",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
+        },
+        auth: {
+          username: process.env.SAP_USER,
+          password: process.env.SAP_PASS,
+        },
+      },
+    );
+
+    res.json(response.data.d);
+  } catch (error) {
+    console.error("Error:", error.response?.data || error.message);
+    const sapMessage = error?.response?.data?.error?.message?.value
+      ?? error?.response?.data ?? error?.message;
+    res.status(error?.response?.status || 500).json({
+      success: false,
+      error: error?.response?.data ?? error?.message,
+      message: sapMessage,
+    });
+  }
+};
+
+exports.getOrderConfirmationList = async (req, res) => {
+  const { plant, sessionId, employeeId } = req.params;
+
+  try {
+    const response = await axios.get(
+      `${process.env.SAP_BASE_URL}/sap/opu/odata/sap/ZRAKSHITH20_SRV/JobCardConfHdrSet?sap-client=${process.env.SAP_CLIENT}`,
+      {
+        params: {
+          $filter: `plant eq '${plant}' and sessionId eq '${sessionId}' and employeeId eq '${employeeId}'`,
+          $format: "json",
+        },
+        httpsAgent: new https.Agent({ rejectUnauthorized: false }),
+        headers: {
+          Accept: "application/json",
+          "X-Requested-With": "X",
+          "sap-language": "EN",
+          "x-rk-empid": employeeId || "",
+          "x-rk-sesid": sessionId || "",
+        },
+        auth: {
+          username: process.env.SAP_USER,
+          password: process.env.SAP_PASS,
+        },
+      },
+    );
+
+    res.json(response.data.d);
+  } catch (error) {
+    console.error("Error:", error.response?.data || error.message);
+    const sapMessage = error?.response?.data?.error?.message?.value
+      ?? error?.response?.data ?? error?.message;
+    res.status(error?.response?.status || 500).json({
+      success: false,
+      error: error?.response?.data ?? error?.message,
+      message: sapMessage,
+    });
+  }
+};
+
 exports.getProdOrderConfirmList = async (req, res) => {
   const { jobCardNo, plant, sessionId, employeeId } = req.params;
 
@@ -481,6 +560,45 @@ exports.getSavedRework = async (req, res) => {
       {
         params: {
           $filter: `Aufnr eq '${order}' and Vornr eq '${operation}' and Shfid eq '${shiftId}' and Shtdt eq datetime'${shiftDate}' and Empid eq '${employeeId}' and Sesid eq '${sessionId}'`,
+          $format: "json",
+        },
+        httpsAgent: new https.Agent({ rejectUnauthorized: false }),
+        headers: {
+          Accept: "application/json",
+          "X-Requested-With": "X",
+          "sap-language": "EN",
+          "x-rk-empid": employeeId || "",
+          "x-rk-sesid": sessionId || "",
+        },
+        auth: {
+          username: process.env.SAP_USER,
+          password: process.env.SAP_PASS,
+        },
+      },
+    );
+
+    res.json(response.data.d);
+  } catch (error) {
+    console.error("Error:", error.response?.data || error.message);
+    const sapMessage = error?.response?.data?.error?.message?.value
+      ?? error?.response?.data ?? error?.message;
+    res.status(error?.response?.status || 500).json({
+      success: false,
+      error: error?.response?.data ?? error?.message,
+      message: sapMessage,
+    });
+  }
+};
+
+exports.getAllSavedRework = async (req, res) => {
+  const { employeeId, plant, sessionId } = req.params;
+
+  try {
+    const response = await axios.get(
+      `${process.env.SAP_BASE_URL}/sap/opu/odata/sap/ZRAKSHITH20_SRV/ReworkEntrySet?sap-client=${process.env.SAP_CLIENT}`,
+      {
+        params: {
+          $filter: `Empid eq '${employeeId}' and Sesid eq '${sessionId}'`,
           $format: "json",
         },
         httpsAgent: new https.Agent({ rejectUnauthorized: false }),

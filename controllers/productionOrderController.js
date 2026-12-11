@@ -337,3 +337,42 @@ exports.getJobCardVersions = async (req, res) => {
     });
   }
 };
+
+exports.getOrderReleaseLog = async (req, res) => {
+  const { employeeId, sessionId } = req.params;
+
+  try {
+    const response = await axios.get(
+      `${process.env.SAP_BASE_URL}/sap/opu/odata/sap/ZRAKSHITH20_SRV/OrderReleaseLogSet?sap-client=${process.env.SAP_CLIENT}`,
+      {
+        params: {
+          $filter: `Empid eq '${employeeId}' and Sesid eq '${sessionId}'`,
+          $format: "json",
+        },
+        httpsAgent: new https.Agent({ rejectUnauthorized: false }),
+        headers: {
+          Accept: "application/json",
+          "X-Requested-With": "X",
+          "sap-language": "EN",
+          "x-rk-empid": employeeId || "",
+          "x-rk-sesid": sessionId || "",
+        },
+        auth: {
+          username: process.env.SAP_USER,
+          password: process.env.SAP_PASS,
+        },
+      },
+    );
+
+    res.json(response.data.d);
+  } catch (error) {
+    console.error("Error:", error.response?.data || error.message);
+    const sapMessage = error?.response?.data?.error?.message?.value
+      ?? error?.response?.data ?? error?.message;
+    res.status(error?.response?.status || 500).json({
+      success: false,
+      error: error?.response?.data ?? error?.message,
+      message: sapMessage,
+    });
+  }
+};

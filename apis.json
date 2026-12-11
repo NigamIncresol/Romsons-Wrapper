@@ -371,6 +371,19 @@
   },
   {
     "app": "Production Orders",
+    "name": "Get Order Release Log",
+    "method": "GET",
+    "implemented": true,
+    "endpoint": "/api/productionOrder/getOrderReleaseLog/:employeeId/:sessionId",
+    "odataV2Endpoint": "https://ROMSONS-DEV.romsons.com:8443/sap/opu/odata/sap/ZRAKSHITH20_SRV/OrderReleaseLogSet?sap-client=690&$filter=Empid eq '{employeeId}' and Sesid eq '{sessionId}'&$format=json",
+    "requestParams": {
+      "employeeId": "string",
+      "sessionId": "string"
+    },
+    "response": {}
+  },
+  {
+    "app": "Production Orders",
     "name": "Get Job Card List",
     "method": "GET",
     "implemented": true,
@@ -894,6 +907,20 @@
   },
   {
     "app": "Production Confirmation",
+    "name": "Get All Saved Rework",
+    "method": "GET",
+    "implemented": true,
+    "endpoint": "/api/productionconfirmation/allsavedrework/:employeeId/:plant/:sessionId",
+    "odataV2Endpoint": "https://ROMSONS-DEV.romsons.com:8443/sap/opu/odata/sap/ZRAKSHITH20_SRV/ReworkEntrySet?sap-client=690&$filter=Empid eq '{employeeId}' and Sesid eq '{sessionId}'&$format=json",
+    "requestParams": {
+      "employeeId": "string",
+      "plant": "string",
+      "sessionId": "string"
+    },
+    "response": {}
+  },
+  {
+    "app": "Production Confirmation",
     "name": "Get Saved Rework",
     "method": "GET",
     "implemented": true,
@@ -999,6 +1026,34 @@
       "response": "SAP response data",
       "message": "sap-message header"
     }
+  },
+  {
+    "app": "Production Confirmation",
+    "name": "Get Order Confirmation List",
+    "method": "GET",
+    "implemented": true,
+    "endpoint": "/api/productionconfirmation/orderconfirmationlist/:plant/:sessionId/:employeeId",
+    "odataV2Endpoint": "https://ROMSONS-DEV.romsons.com:8443/sap/opu/odata/sap/ZRAKSHITH20_SRV/JobCardConfHdrSet?sap-client=690&$filter=plant eq '{plant}' and sessionId eq '{sessionId}' and employeeId eq '{employeeId}'&$format=json",
+    "requestParams": {
+      "plant": "string",
+      "sessionId": "string",
+      "employeeId": "string"
+    },
+    "response": {}
+  },
+  {
+    "app": "Production Confirmation",
+    "name": "Get Prod Order Confirm List All",
+    "method": "GET",
+    "implemented": true,
+    "endpoint": "/api/productionconfirmation/prodorderconfirmlistall/:plant/:sessionId/:employeeId",
+    "odataV2Endpoint": "https://ROMSONS-DEV.romsons.com:8443/sap/opu/odata/sap/ZRAKSHITH20_SRV/JobCardListSet?sap-client=690&$filter=plant eq '{plant}' and sessionId eq '{sessionId}' and employeeId eq '{employeeId}'&$expand=npToConfirmation/npToItem&$format=json",
+    "requestParams": {
+      "plant": "string",
+      "sessionId": "string",
+      "employeeId": "string"
+    },
+    "response": {}
   },
   {
     "app": "Production Confirmation",

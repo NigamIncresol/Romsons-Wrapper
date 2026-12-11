@@ -17,6 +17,22 @@ router.post("/submitorderforgrn", async (req, res) => {
 });
 
 router.get(
+  "/orderconfirmationlist/:plant/:sessionId/:employeeId",
+  async (req, res) => {
+    console.log("🟢 Get Order Confirmation List request received", "/productionconfirmation/orderconfirmationlist");
+    await productionConfirmationController.getOrderConfirmationList(req, res);
+  },
+);
+
+router.get(
+  "/prodorderconfirmlistall/:plant/:sessionId/:employeeId",
+  async (req, res) => {
+    console.log("🟢 Get Prod Order Confirm List All request received", "/productionconfirmation/prodorderconfirmlistall");
+    await productionConfirmationController.getProdOrderConfirmListAll(req, res);
+  },
+);
+
+router.get(
   "/prodorderconfirmlist/:jobCardNo/:plant/:sessionId/:employeeId",
   async (req, res) => {
     console.log(
@@ -89,6 +105,11 @@ router.get(
     await productionConfirmationController.getOrderDetails(req, res);
   },
 );
+
+router.get("/allsavedrework/:employeeId/:plant/:sessionId", async (req, res) => {
+  console.log("🟢 Get All Saved Rework request received", "/productionconfirmation/allsavedrework");
+  await productionConfirmationController.getAllSavedRework(req, res);
+});
 
 router.get("/savedrework/:employeeId/:plant/:sessionId/:order/:operation/:shiftId/:shiftDate", async (req, res) => {
   console.log("🟢 Get Saved Rework request received", "/productionconfirmation/savedrework");

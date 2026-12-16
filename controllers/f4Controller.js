@@ -33,6 +33,7 @@ const sapConfig = (req) => ({
     "sap-language": "EN",
     "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
     "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
   },
   auth: {
     username: process.env.SAP_USER,
@@ -83,6 +84,7 @@ exports.getValueHelp = async (req, res) => {
     });
   }
 };
+
 
 
 

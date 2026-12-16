@@ -7,7 +7,7 @@ router.get(
   "/getProductionOrders/:employeeId/:plant/:sessionId",
   async (req, res) => {
     console.log(
-      "ðŸŸ¢ Get Production Orders request received",
+      "🟢 Get Production Orders request received",
       "/productionOrder/getProductionOrders",
     );
 
@@ -19,7 +19,7 @@ router.get(
   "/getProductionOrder/:employeeId/:plant/:sessionId/:orderId",
   async (req, res) => {
     console.log(
-      "ðŸŸ¢ Get Production Order request received",
+      "🟢 Get Production Order request received",
       "/productionOrder/getProductionOrder",
     );
 
@@ -31,7 +31,7 @@ router.get(
   "/getProductionOrderSummary/:employeeId/:plant/:sessionId",
   async (req, res) => {
     console.log(
-      "ðŸŸ¢ Get Production Order Summary request received",
+      "🟢 Get Production Order Summary request received",
       "/productionOrder/getProductionOrderSummary",
     );
     await productionOrderController.getProductionOrderSummary(req, res);
@@ -42,7 +42,7 @@ router.get(
   "/getProductionOrderFilterValues/:employeeId/:plant",
   async (req, res) => {
     console.log(
-      "ðŸŸ¢ Get Production Order Filter Values request received",
+      "🟢 Get Production Order Filter Values request received",
       "/productionOrder/getProductionOrderFilterValues",
     );
     await productionOrderController.getProductionOrderFilterValues(req, res);
@@ -51,7 +51,7 @@ router.get(
 
 router.get("/getJobCardList/:employeeId/:plant/:sessionId", async (req, res) => {
   console.log(
-    "ðŸŸ¢ Get Job Card List request received",
+    "🟢 Get Job Card List request received",
     "/productionOrder/getJobCardList",
   );
   await productionOrderController.getJobCardList(req, res);
@@ -59,25 +59,25 @@ router.get("/getJobCardList/:employeeId/:plant/:sessionId", async (req, res) => 
 
 router.get("/printJobCard/:order/:shiftId/:shiftDate", async (req, res) => {
   console.log(
-    "ðŸŸ¢ Print Job Card request received",
+    "🟢 Print Job Card request received",
     "/productionOrder/printJobCard",
   );
   await productionOrderController.printJobCard(req, res);
 });
 
 router.get("/getJobCardVersions/:employeeId/:plant/:sessionId", async (req, res) => {
-  console.log("ðŸŸ¢ Get Job Card Versions request received", "/productionOrder/getJobCardVersions");
+  console.log("🟢 Get Job Card Versions request received", "/productionOrder/getJobCardVersions");
   await productionOrderController.getJobCardVersions(req, res);
 });
 
 router.get("/getOrderReleaseLog/:employeeId/:sessionId", async (req, res) => {
-  console.log("ðŸŸ¢ Get Order Release Log request received", "/productionOrder/getOrderReleaseLog");
+  console.log("🟢 Get Order Release Log request received", "/productionOrder/getOrderReleaseLog");
   await productionOrderController.getOrderReleaseLog(req, res);
 });
 
 router.post("/releaseProdOrder", async (req, res) => {
   console.log(
-    "ðŸŸ¢ Release Production Order request received",
+    "🟢 Release Production Order request received",
     "/productionOrder/releaseProdOrder",
   );
   await productionOrderController.releaseProdOrder(req, res);

@@ -5,7 +5,7 @@ const operatorAssignmentController = require("../controllers/operatorAssignmentC
 
 router.get("/getOperationList/:employeeId/:plant/:sessionId/:orderId", async (req, res) => {
   console.log(
-    "ðŸŸ¢ Get OperationList request received",
+    "🟢 Get OperationList request received",
     "/operatorAssignment/getOperationList",
   );
   await operatorAssignmentController.getOperationList(req, res);
@@ -13,7 +13,7 @@ router.get("/getOperationList/:employeeId/:plant/:sessionId/:orderId", async (re
 
 router.get("/getShiftList/:employeeId/:plant/:sessionId", async (req, res) => {
   console.log(
-    "ðŸŸ¢ Get Shift List request received",
+    "🟢 Get Shift List request received",
     "/operatorAssignment/getShiftList",
   );
   await operatorAssignmentController.getShiftList(req, res);
@@ -21,7 +21,7 @@ router.get("/getShiftList/:employeeId/:plant/:sessionId", async (req, res) => {
 
 router.get("/getOperatorList/:employeeId/:plant/:sessionId/:houseId/:shiftId/:shiftDate", async (req, res) => {
   console.log(
-    "ðŸŸ¢ Get Operator List request received",
+    "🟢 Get Operator List request received",
     "/operatorAssignment/getOperatorList",
   );
   await operatorAssignmentController.getOperatorList(req, res);
@@ -29,7 +29,7 @@ router.get("/getOperatorList/:employeeId/:plant/:sessionId/:houseId/:shiftId/:sh
 
 router.get("/getOperatorAssignmentList/:employeeId/:plant/:sessionId/:order/:shiftId/:shiftDate", async (req, res) => {
   console.log(
-    "ðŸŸ¢ Get Operator Assignment List request received",
+    "🟢 Get Operator Assignment List request received",
     "/operatorAssignment/getOperatorAssignmentList",
   );
   await operatorAssignmentController.getOperatorAssignmentList(req, res);
@@ -37,7 +37,7 @@ router.get("/getOperatorAssignmentList/:employeeId/:plant/:sessionId/:order/:shi
 
 router.put("/updateOperatorAssignment", async (req, res) => {
   console.log(
-    "ðŸŸ¢ Update Operator Assignment request received",
+    "🟢 Update Operator Assignment request received",
     "/operatorAssignment/updateOperatorAssignment",
   );
   await operatorAssignmentController.updateOperatorAssignment(req, res);
@@ -45,7 +45,7 @@ router.put("/updateOperatorAssignment", async (req, res) => {
 
 router.post("/assignOperator", async (req, res) => {
   console.log(
-    "ðŸŸ¢ Assign Operator request received",
+    "🟢 Assign Operator request received",
     "/operatorAssignment/assignOperator",
   );
   await operatorAssignmentController.assignOperator(req, res);

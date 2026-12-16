@@ -13,7 +13,12 @@ const validateSapHeaders = (req, res) => {
     req.body?.sessionId ||
     req.body?.Sesid;
 
-  console.log(`[Request Headers] ${req.method} ${req.originalUrl}`, req.headers);
+  const appId = req.headers["x-rk-appid"] || "";
+
+  req.sapAppId = appId;
+
+  console.log(`🟢 ${req.method} ${req.originalUrl}`);
+  console.log(`   x-rk-appid: ${appId || "MISSING"}`);
 
   if (!employeeId || !sessionId) {
     const missing = [!employeeId && "employeeId", !sessionId && "sessionId"].filter(Boolean).join(", ");

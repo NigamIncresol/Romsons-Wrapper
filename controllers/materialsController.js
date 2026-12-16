@@ -25,6 +25,7 @@ exports.requestMaterials = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -68,6 +69,7 @@ exports.transferMaterials = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -114,6 +116,7 @@ exports.getReservation = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -156,6 +159,7 @@ exports.getReservationList = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -193,6 +197,7 @@ exports.printMaterialReceiptSlip = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -232,6 +237,7 @@ exports.printMaterialIssueSlip = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -271,6 +277,7 @@ exports.printReservationSlip = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -315,6 +322,7 @@ exports.getConfirmationList = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -353,6 +361,7 @@ exports.createReceiveConfirm = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -398,6 +407,7 @@ exports.issueDetailByDocAndYear = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": empid || "",
           "x-rk-sesid": sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -441,6 +451,7 @@ exports.getSingleIssueDetailsByMatDocAndYear = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -484,6 +495,7 @@ exports.getIssueList = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -526,6 +538,7 @@ exports.getReservationByNumber = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -566,6 +579,7 @@ exports.confirmMaterialReceipt = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -611,6 +625,7 @@ exports.getMaterialIssue = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -649,6 +664,7 @@ exports.createTransfer = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -692,6 +708,7 @@ exports.getStockInfo = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -730,6 +747,7 @@ exports.verifyScanCheck = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -781,6 +799,7 @@ exports.getZMB51 = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": employeeId || "",
           "x-rk-sesid": sessionId || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -823,6 +842,7 @@ exports.getProdOrderMatList = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -843,6 +863,8 @@ exports.getProdOrderMatList = async (req, res) => {
     });
   }
 };
+
+
 
 
 

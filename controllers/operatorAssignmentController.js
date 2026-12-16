@@ -26,6 +26,7 @@ exports.getOperationList = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -67,6 +68,7 @@ exports.getOperatorList = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -108,6 +110,7 @@ exports.getShiftList = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -150,6 +153,7 @@ exports.getOperatorAssignmentList = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -224,6 +228,7 @@ exports.updateOperatorAssignment = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -298,6 +303,7 @@ exports.assignOperator = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -341,6 +347,7 @@ exports.deleteJobCard = async (req, res) => {
           "sap-language": "EN",
           "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-appid": req.sapAppId || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -364,3 +371,4 @@ exports.deleteJobCard = async (req, res) => {
     });
   }
 };
+

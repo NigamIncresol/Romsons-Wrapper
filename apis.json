@@ -1002,6 +1002,21 @@
     }
   },
   {
+    "app": "Employee Info",
+    "name": "Get Qty Rules",
+    "method": "GET",
+    "implemented": true,
+    "endpoint": "/api/employeeinfo/qtyrules/:employeeId/:sessionId",
+    "odataV2Endpoint": "https://ROMSONS-DEV.romsons.com:8443/sap/opu/odata/sap/ZRAKSHITH20_SRV/QtyRuleSet?sap-client=690&$format=json",
+    "requestParams": {
+      "employeeId": "string",
+      "sessionId": "string"
+    },
+    "response": {
+      "results": []
+    }
+  },
+  {
     "app": "Production Confirmation",
     "name": "Bulk Operator Assign",
     "method": "POST",

@@ -8,6 +8,11 @@ router.get("/launchpadtiles/:employeeId/:sessionId", async (req, res) => {
   await employeeInfoController.getLaunchpadTiles(req, res);
 });
 
+router.get("/qtyrules/:employeeId/:sessionId", async (req, res) => {
+  console.log("🟢 Get Qty Rules request received", "/employeeinfo/qtyrules");
+  await employeeInfoController.getQtyRules(req, res);
+});
+
 router.get("/:employeeId/:sessionId", async (req, res) => {
   console.log(
     "🟢 Get Employee Info request received",

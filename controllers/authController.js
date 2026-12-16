@@ -1,4 +1,4 @@
-﻿const axios = require("axios");
+const axios = require("axios");
 const https = require("https");
 const dotenv = require("dotenv");
 
@@ -22,8 +22,8 @@ exports.loginUser = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
-          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
-          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -76,8 +76,8 @@ exports.logoutUser = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
-          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
-          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
         },
 
         auth: {
@@ -128,8 +128,8 @@ exports.changePassword = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
-          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
-          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
         },
 
         auth: {
@@ -179,8 +179,8 @@ exports.forgotPasswordOTP = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
-          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
-          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
         },
 
         auth: {
@@ -231,8 +231,8 @@ exports.resetPasswordWithOTP = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
-          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
-          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
         },
 
         auth: {

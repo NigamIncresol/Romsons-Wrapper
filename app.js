@@ -9,7 +9,6 @@ const productionConfirmationRoutes = require("./routes/productionConfirmationRou
 const employeeInfoRoutes = require("./routes/employeeInfoRoute");
 const reportRoutes = require("./routes/reportRoute");
 const f4Routes = require("./routes/f4Route");
-
 const app = express();
 const PORT = 3000;
 

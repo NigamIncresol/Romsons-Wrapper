@@ -4,7 +4,10 @@ const dotenv = require("dotenv");
 
 dotenv.config();
 
+const validateSapHeaders = require("../middleware/validateSapHeaders");
+
 exports.getOperatorPerformance = async (req, res) => {
+  if (!validateSapHeaders(req, res)) return;
   const { plant, fromDate, toDate, order, employeeId, sessionId } = req.query;
 
   if (!plant || !employeeId || !sessionId) {
@@ -53,8 +56,8 @@ exports.getOperatorPerformance = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
-          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
-          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -77,6 +80,7 @@ exports.getOperatorPerformance = async (req, res) => {
 };
 
 exports.getPlannedData = async (req, res) => {
+  if (!validateSapHeaders(req, res)) return;
   const { plant, mrpController, materialCode, materialType, houseId, department, family, employeeId, sessionId, top = 50, skip = 0 } = req.query;
 
   if (!plant || !mrpController || !employeeId || !sessionId) {
@@ -108,8 +112,8 @@ exports.getPlannedData = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
-          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
-          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,

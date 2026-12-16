@@ -1171,10 +1171,12 @@
     "name": "Get Shift List",
     "method": "GET",
     "implemented": true,
-    "endpoint": "/api/operatorAssignment/getShiftList/:plant",
+    "endpoint": "/api/operatorAssignment/getShiftList/:employeeId/:plant/:sessionId",
     "odataV2Endpoint": "https://ROMSONS-DEV.romsons.com:8443/sap/opu/odata/sap/ZRAKSHITH20_SRV/shiftSet?sap-client=690&$filter=plant eq '{plant}'",
     "requestParams": {
-      "plant": "string"
+      "employeeId": "string",
+      "plant": "string",
+      "sessionId": "string"
     },
     "response": {
       "d": {
@@ -1349,5 +1351,38 @@
         "houseDesc": "house testing 3"
       }
     }
+  },
+  {
+    "app": "Employee Info",
+    "name": "Get Launchpad Tiles",
+    "method": "GET",
+    "implemented": true,
+    "endpoint": "/api/employeeinfo/launchpadtiles/:employeeId/:sessionId",
+    "odataV2Endpoint": "https://ROMSONS-DEV.romsons.com:8443/sap/opu/odata/sap/ZRAKSHITH20_SRV/launchpadtileSet?sap-client=690&$format=json",
+    "requestParams": {
+      "employeeId": "string",
+      "sessionId": "string"
+    },
+    "response": {}
+  },
+  {
+    "app": "Materials",
+    "name": "Get ZMB51 Material Documents",
+    "method": "GET",
+    "implemented": true,
+    "endpoint": "/api/materials/zmb51/:employeeId/:sessionId",
+    "odataV2Endpoint": "https://ROMSONS-DEV.romsons.com:8443/sap/opu/odata/sap/ZRAKSHITH20_SRV/ZMB51Set?sap-client=690&$format=json",
+    "requestParams": {
+      "employeeId": "string",
+      "sessionId": "string"
+    },
+    "requestQuery": {
+      "$filter": "string (e.g. Empid eq '9010' and Sesid eq '...' and Budat ge datetime'2026-12-01T00:00:00' and Budat le datetime'2026-12-11T00:00:00' and Bwart eq '261')",
+      "$orderby": "string (e.g. Budat desc)",
+      "$top": "number (e.g. 100)",
+      "$skip": "number"
+    },
+    "notes": "Required: at least one of Budat, Matnr, Charg, Aufnr, Xblnr in $filter. $filter is passed as-is to SAP.",
+    "response": {}
   }
 ]

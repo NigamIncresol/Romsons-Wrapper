@@ -4,9 +4,12 @@ const dotenv = require("dotenv");
 
 dotenv.config();
 
+const validateSapHeaders = require("../middleware/validateSapHeaders");
+
 
 
 exports.bulkOperatorAssign = async (req, res) => {
+  if (!validateSapHeaders(req, res)) return;
   const body = req.body || {};
 
   try {
@@ -20,8 +23,8 @@ exports.bulkOperatorAssign = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
-          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
-          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -47,6 +50,7 @@ exports.bulkOperatorAssign = async (req, res) => {
 };
 
 exports.submitOrderForGRN = async (req, res) => {
+  if (!validateSapHeaders(req, res)) return;
   const body = req.body || {};
 
   try {
@@ -60,8 +64,8 @@ exports.submitOrderForGRN = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
-          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
-          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -87,6 +91,7 @@ exports.submitOrderForGRN = async (req, res) => {
 };
 
 exports.getProdOrderConfirmListAll = async (req, res) => {
+  if (!validateSapHeaders(req, res)) return;
   const { plant, sessionId, employeeId } = req.params;
 
   try {
@@ -103,8 +108,8 @@ exports.getProdOrderConfirmListAll = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
-          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
-          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -127,6 +132,7 @@ exports.getProdOrderConfirmListAll = async (req, res) => {
 };
 
 exports.getOrderConfirmationList = async (req, res) => {
+  if (!validateSapHeaders(req, res)) return;
   const { plant, sessionId, employeeId } = req.params;
 
   try {
@@ -166,6 +172,7 @@ exports.getOrderConfirmationList = async (req, res) => {
 };
 
 exports.getProdOrderConfirmList = async (req, res) => {
+  if (!validateSapHeaders(req, res)) return;
   const { jobCardNo, plant, sessionId, employeeId } = req.params;
 
   try {
@@ -182,8 +189,8 @@ exports.getProdOrderConfirmList = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
-          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
-          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -206,6 +213,7 @@ exports.getProdOrderConfirmList = async (req, res) => {
 };
 
 exports.submitOrderConfirmation = async (req, res) => {
+  if (!validateSapHeaders(req, res)) return;
   const body = req.body || {};
 
   try {
@@ -219,8 +227,8 @@ exports.submitOrderConfirmation = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
-          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
-          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -246,6 +254,7 @@ exports.submitOrderConfirmation = async (req, res) => {
 };
 
 exports.getActivityDetails = async (req, res) => {
+  if (!validateSapHeaders(req, res)) return;
   const {
     order,
     operation,
@@ -268,8 +277,8 @@ exports.getActivityDetails = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
-          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
-          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -292,6 +301,7 @@ exports.getActivityDetails = async (req, res) => {
 };
 
 exports.getComponentBatchDetails = async (req, res) => {
+  if (!validateSapHeaders(req, res)) return;
   const {
     order,
     operation,
@@ -316,8 +326,8 @@ exports.getComponentBatchDetails = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
-          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
-          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -340,6 +350,7 @@ exports.getComponentBatchDetails = async (req, res) => {
 };
 
 exports.getConsumptionDetails = async (req, res) => {
+  if (!validateSapHeaders(req, res)) return;
   const {
     order,
     operation,
@@ -362,8 +373,8 @@ exports.getConsumptionDetails = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
-          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
-          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -386,6 +397,7 @@ exports.getConsumptionDetails = async (req, res) => {
 };
 
 exports.getJobCardDetails = async (req, res) => {
+  if (!validateSapHeaders(req, res)) return;
   const { jobCardNo, plant, sessionId, employeeId } = req.params;
 
   try {
@@ -402,8 +414,8 @@ exports.getJobCardDetails = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
-          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
-          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -426,6 +438,7 @@ exports.getJobCardDetails = async (req, res) => {
 };
 
 exports.getOrderDetails = async (req, res) => {
+  if (!validateSapHeaders(req, res)) return;
   const { order, plant, sessionId, employeeId } = req.params;
 
   try {
@@ -442,8 +455,8 @@ exports.getOrderDetails = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
-          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.employeeId || req.body?.Empid || "",
-          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
+          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
         },
         auth: {
           username: process.env.SAP_USER,
@@ -472,9 +485,10 @@ exports.getOrderDetails = async (req, res) => {
 
 
 exports.getReworkPool = async (req, res) => {
+  if (!validateSapHeaders(req, res)) return;
   const { employeeId, plant, sessionId, order, operation, shiftId, shiftDate } = req.params;
   const filter = `Aufnr eq '${order}' and Vornr eq '${operation}' and Shfid eq '${shiftId}' and Shtdt eq datetime'${shiftDate}' and Empid eq '${employeeId}' and Sesid eq '${sessionId}'`;
-  console.log("🔵 SAP GET URL:", `${process.env.SAP_BASE_URL}/sap/opu/odata/sap/ZRAKSHITH20_SRV/ReworkPoolSet?sap-client=${process.env.SAP_CLIENT}&$filter=${filter}`);
+  console.log("?? SAP GET URL:", `${process.env.SAP_BASE_URL}/sap/opu/odata/sap/ZRAKSHITH20_SRV/ReworkPoolSet?sap-client=${process.env.SAP_CLIENT}&$filter=${filter}`);
 
   try {
     const response = await axios.get(
@@ -512,6 +526,7 @@ exports.getReworkPool = async (req, res) => {
 };
 
 exports.saveRework = async (req, res) => {
+  if (!validateSapHeaders(req, res)) return;
   const body = req.body || {};
 
   try {
@@ -525,7 +540,7 @@ exports.saveRework = async (req, res) => {
           Accept: "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
-          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.body?.Empid || req.body?.employeeId || "",
+          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
           "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.body?.Sesid || req.body?.sessionId || "",
         },
         auth: {
@@ -552,6 +567,7 @@ exports.saveRework = async (req, res) => {
 };
 
 exports.getSavedRework = async (req, res) => {
+  if (!validateSapHeaders(req, res)) return;
   const { employeeId, plant, sessionId, order, operation, shiftId, shiftDate } = req.params;
 
   try {
@@ -591,6 +607,7 @@ exports.getSavedRework = async (req, res) => {
 };
 
 exports.getAllSavedRework = async (req, res) => {
+  if (!validateSapHeaders(req, res)) return;
   const { employeeId, plant, sessionId } = req.params;
 
   try {
@@ -630,11 +647,12 @@ exports.getAllSavedRework = async (req, res) => {
 };
 
 exports.deleteRework = async (req, res) => {
+  if (!validateSapHeaders(req, res)) return;
   const { rwkId } = req.params;
   const { employeeId, sessionId } = req.query;
 
   const sapUrl = `${process.env.SAP_BASE_URL}/sap/opu/odata/sap/ZRAKSHITH20_SRV/ReworkEntrySet('${rwkId}')?sap-client=${process.env.SAP_CLIENT}`;
-  console.log("🔵 SAP DELETE URL:", sapUrl);
+  console.log("?? SAP DELETE URL:", sapUrl);
 
   try {
     await axios.delete(sapUrl, {

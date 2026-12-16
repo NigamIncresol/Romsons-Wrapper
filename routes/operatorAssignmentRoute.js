@@ -1,5 +1,6 @@
 ﻿const express = require("express");
 const router = express.Router();
+
 const operatorAssignmentController = require("../controllers/operatorAssignmentController");
 
 router.get("/getOperationList/:employeeId/:plant/:sessionId/:orderId", async (req, res) => {
@@ -10,7 +11,7 @@ router.get("/getOperationList/:employeeId/:plant/:sessionId/:orderId", async (re
   await operatorAssignmentController.getOperationList(req, res);
 });
 
-router.get("/getShiftList/:plant", async (req, res) => {
+router.get("/getShiftList/:employeeId/:plant/:sessionId", async (req, res) => {
   console.log(
     "ðŸŸ¢ Get Shift List request received",
     "/operatorAssignment/getShiftList",
@@ -56,4 +57,6 @@ router.delete("/deletejobcard/:employeeId/:plant/:sessionId/:order/:shiftId/:shi
 });
 
 module.exports = router;
+
+
 

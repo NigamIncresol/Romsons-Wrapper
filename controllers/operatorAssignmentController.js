@@ -226,8 +226,8 @@ exports.updateOperatorAssignment = async (req, res) => {
           "Content-Type": "application/json",
           "X-Requested-With": "X",
           "sap-language": "EN",
-          "x-rk-empid": req.params.employeeId || req.query.employeeId || req.query.empid || req.body?.employeeId || req.body?.Empid || "",
-          "x-rk-sesid": req.params.sessionId || req.query.sessionId || req.query.sesid || req.body?.sessionId || req.body?.Sesid || "",
+          "x-rk-empid": req.headers["x-rk-empid"] || "",
+          "x-rk-sesid": req.headers["x-rk-sesid"] || "",
           "x-rk-appid": req.sapAppId || "",
         },
         auth: {

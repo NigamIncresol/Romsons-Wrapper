@@ -185,7 +185,7 @@ exports.getProdOrderConfirmList = async (req, res) => {
       {
         params: {
           $filter: `jobCardNo eq '${jobCardNo}' and plant eq '${plant}' and sessionId eq '${sessionId}' and employeeId eq '${employeeId}'`,
-          $expand: "npToConfirmation/npToItem",
+          $expand: "npToConfirmation/npToItem,npToConfirmation/NpToGrHistory",
           $format: "json",
         },
         httpsAgent: new https.Agent({ rejectUnauthorized: false }),
